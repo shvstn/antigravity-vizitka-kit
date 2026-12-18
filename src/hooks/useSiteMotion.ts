@@ -14,9 +14,9 @@ export function useSiteMotion(rootRef: React.RefObject<HTMLDivElement | null>) {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.35,
     });
 
     const onLenisScroll = () => ScrollTrigger.update();
@@ -32,7 +32,7 @@ export function useSiteMotion(rootRef: React.RefObject<HTMLDivElement | null>) {
       gsap.from('[data-hero-reveal]', {
         y: 22,
         opacity: 0,
-        duration: 0.72,
+        duration: 0.7,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -41,12 +41,32 @@ export function useSiteMotion(rootRef: React.RefObject<HTMLDivElement | null>) {
       const sections = gsap.utils.toArray<HTMLElement>('[data-section-reveal]');
       sections.forEach((section) => {
         gsap.from(section, {
-          y: 24,
-          duration: 0.65,
+          y: 20,
+          opacity: 0,
+          duration: 0.58,
           ease: 'power2.out',
-          clearProps: 'transform',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: section,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+      });
+
+      const cardGroups = gsap.utils.toArray<HTMLElement>('[data-stagger-group]');
+      cardGroups.forEach((group) => {
+        const cards = group.querySelectorAll<HTMLElement>('[data-card-reveal]');
+        if (!cards.length) return;
+        gsap.from(cards, {
+          y: 22,
+          opacity: 0,
+          duration: 0.52,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
             start: 'top 88%',
             once: true,
           },

@@ -1,22 +1,16 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { AboutSection } from './components/AboutSection';
-import { CaseModal } from './components/CaseModal';
 import { CasesSection } from './components/CasesSection';
 import { ContactSection } from './components/ContactSection';
-import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { MotionShowcaseSection } from './components/MotionShowcaseSection';
 import { Navbar } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
-import type { CaseStudy } from './content/site';
 import { useSiteMotion } from './hooks/useSiteMotion';
-import { useTheme } from './hooks/useTheme';
 
 export function App() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const { theme, toggleTheme } = useTheme();
-  const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
 
   useSiteMotion(rootRef);
 
@@ -29,21 +23,18 @@ export function App() {
         Перейти к основному содержанию
       </a>
 
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar />
 
       <main id="main-content">
         <Hero />
         <AboutSection />
-        <MotionShowcaseSection />
-        <CasesSection onSelectCase={setSelectedCase} />
         <ServicesSection />
-        <FaqSection />
+        <MotionShowcaseSection />
+        <CasesSection />
         <ContactSection />
       </main>
 
       <Footer />
-
-      <CaseModal item={selectedCase} onClose={() => setSelectedCase(null)} />
     </div>
   );
 }

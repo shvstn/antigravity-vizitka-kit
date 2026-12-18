@@ -14,7 +14,10 @@ function readStdin() {
 }
 
 function extractTargetPath(payload) {
-  const args = payload?.toolCall?.args ?? {};
+  // Формат Antigravity: payload.toolCall.args.
+  // Формат ZCode (PreToolUse): payload.tool_input с ключом file_path/path.
+  const args =
+    payload?.toolCall?.args ?? payload?.tool_input ?? payload?.toolInput ?? {};
   return (
     args.Path ||
     args.TargetFile ||
@@ -46,22 +49,22 @@ async function main() {
   try {
     payload = rawInput ? JSON.parse(rawInput) : {};
   } catch {
-    process.stdout.write(JSON.stringify({ decision: 'allow' }));
-    return;
+    // Неразборный ввод: пропускаем (разрешаем) правку.
+    process.exit(0);
   }
 
   const target = extractTargetPath(payload);
   if (!isProtectedCodePath(target)) {
-    process.stdout.write(JSON.stringify({ decision: 'allow' }));
-    return;
+    process.exit(0);
   }
 
   const brief = parseBrief();
   if (brief.isReady) {
-    process.stdout.write(JSON.stringify({ decision: 'allow' }));
-    return;
+    process.exit(0);
   }
 
+  // Контракт ZCode: код выхода 2 = deny для PreToolUse,
+  // текст из stderr передаётся агенту как причина отказа.
   const reason = [
     `Интервью-гейт заблокировал правку "${target}".`,
     `Сейчас в brief/BRIEF.md статус "${brief.status}" и заполнено ${brief.answeredCount}/${brief.requiredCount} обязательных вопросов.`,
@@ -70,9 +73,9 @@ async function main() {
     'получи подтверждение пользователя и переведи brief/BRIEF.md в status: approved.',
   ].join(' ');
 
-  process.stdout.write(JSON.stringify({ decision: 'deny', reason }));
+  process.stderr.write(reason);
+  process.exit(2);
 }
 
-main().catch(() => {
-  process.stdout.write(JSON.stringify({ decision: 'allow' }));
-});
+// Сбой скрипта не должен блокировать работу агента: в этом случае правка разрешается (fail-open).
+main().catch(() => process.exit(0));

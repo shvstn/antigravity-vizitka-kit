@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "SessionStart": [
+        {
+          "matcher": "startup|resume",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${ZCODE_PROJECT_DIR}/.agents/scripts/session-start.mjs\"",
+              "timeout": 10,
+              "statusMessage": "Проверка статуса брифа"
+            }
+          ]
+        }
+      ],
+      "PreToolUse": [
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${ZCODE_PROJECT_DIR}/.agents/scripts/brief-gate.mjs\"",
+              "timeout": 10,
+              "statusMessage": "Проверка интервью-гейта"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

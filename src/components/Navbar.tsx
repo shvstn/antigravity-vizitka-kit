@@ -1,14 +1,8 @@
 import { useEffect, useState } from 'react';
-import { List, Moon, Sun, X } from '@phosphor-icons/react';
+import { List, X } from '@phosphor-icons/react';
 import { SITE_CONTENT } from '../content/site';
-import type { ThemeMode } from '../hooks/useTheme';
 
-interface NavbarProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
-}
-
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -23,7 +17,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
@@ -31,7 +25,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--text-primary)] font-mono text-xs font-semibold text-[var(--bg-page)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] font-mono text-xs font-semibold text-[var(--accent-fg)]"
           >
             {SITE_CONTENT.brand.shortMark}
           </span>
@@ -51,16 +45,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label="Переключить тему"
-            title={theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-transform hover:border-[var(--border-strong)] active:scale-[0.97]"
-          >
-            {theme === 'light' ? <Moon size={18} weight="regular" /> : <Sun size={18} weight="regular" />}
-          </button>
-
           <a
             href="#contact"
             className="hidden min-h-[44px] items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98] whitespace-nowrap sm:inline-flex"
@@ -74,7 +58,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-transform hover:border-[var(--border-strong)] active:scale-[0.97] lg:hidden"
           >
             {menuOpen ? <X size={20} weight="regular" /> : <List size={20} weight="regular" />}
           </button>

@@ -85,16 +85,15 @@ npm run verify
 │   └── QA_SMOKE_AND_E2E.md               # Как устроены Smoke и E2E тесты в этом проекте
 ├── public/
 │   ├── favicon.svg
-│   ├── hyperframes/intro-motion/         # Готовая 8-секундная HTML/GSAP-сцена HyperFrames
-│   └── images/                           # Сюда кладётся ваше реальное фото (owner-photo.jpg) и кейсы
+│   ├── hyperframes/                      # Две HTML/GSAP-сцены: intro-motion (8 сек) и work-steps (4 шага)
+│   └── images/                           # Сюда кладётся реальное фото владелицы (owner-photo.jpg) и кейсы
 ├── src/
-│   ├── content/site.ts                   # Весь текстовый контент, услуги, кейсы, FAQ и контакты
-│   ├── styles/tokens.css                 # Токены светлой и тёмной тем
+│   ├── content/site.ts                   # Весь текстовый контент, услуги, кейсы и контакты
+│   ├── styles/tokens.css                 # Токены темы сайта (светлая)
 │   ├── styles/global.css                 # Tailwind v4, шрифты и правила reduced-motion
 │   ├── hooks/
-│   │   ├── useTheme.ts                   # Переключатель светлой и тёмной темы с сохранением
 │   │   └── useSiteMotion.ts              # Единый движок Lenis + GSAP ScrollTrigger
-│   ├── components/                       # Секции визитки (Hero, About, MotionShowcase, Cases, Services, FAQ, Contact, Footer)
+│   ├── components/                       # Секции визитки (Hero, About, MotionShowcase, Cases, Services, Contact, Footer)
 │   ├── App.tsx
 │   └── main.tsx
 ├── tests/

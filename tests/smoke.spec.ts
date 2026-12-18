@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Smoke: базовая работоспособность и анти-слоп аудит', () => {
-  test('страница открывается, картинки загружены, ошибок и типографических штампов нет', async ({ page }) => {
+  test('страница открывается, картинки и HyperFrames загружены, ошибок и типографических штампов нет', async ({
+    page,
+  }) => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
 
@@ -18,7 +20,7 @@ test.describe('Smoke: базовая работоспособность и ан�
     expect(response?.status()).toBe(200);
 
     const title = await page.title();
-    expect(title.trim().length).toBeGreaterThan(5);
+    expect(title).toContain('Таня Кононова');
 
     const h1 = page.locator('h1');
     await expect(h1).toBeVisible();
@@ -29,22 +31,35 @@ test.describe('Smoke: базовая работоспособность и ан�
     expect(headerBox).not.toBeNull();
     expect(headerBox!.height).toBeLessThanOrEqual(80);
 
-    for (const selector of ['#hero', '#about', '#motion', '#cases', '#services', '#faq', '#contact', 'footer']) {
+    for (const selector of ['#hero', '#about', '#services', '#motion', '#cases', '#contact', 'footer']) {
       await expect(page.locator(selector)).toBeVisible();
     }
 
-    // Проверка встроенной композиции HyperFrames
-    const player = page.locator('hyperframes-player');
-    await expect(player).toBeVisible();
-    const playerBox = await player.boundingBox();
-    expect(playerBox).not.toBeNull();
-    expect(playerBox!.width).toBeGreaterThan(200);
-    expect(playerBox!.height).toBeGreaterThan(100);
+    // Проверка обеих композиций HyperFrames
+    const players = page.locator('hyperframes-player');
+    await expect(players).toHaveCount(2);
+    const playerBoxes = await players.evaluateAll((elements) =>
+      elements.map((element) => {
+        const box = element.getBoundingClientRect();
+        return { width: box.width, height: box.height };
+      }),
+    );
+    expect(playerBoxes.length).toBe(2);
+    for (const box of playerBoxes) {
+      expect(box.width).toBeGreaterThan(200);
+      expect(box.height).toBeGreaterThan(100);
+    }
 
-    const hfHtml = await page.request.get('/hyperframes/intro-motion/index.html');
-    expect(hfHtml.status()).toBe(200);
-    const hfGsap = await page.request.get('/hyperframes/intro-motion/gsap.min.js');
-    expect(hfGsap.status()).toBe(200);
+    for (const slug of ['intro-motion', 'work-steps']) {
+      const hfHtml = await page.request.get(`/hyperframes/${slug}/index.html`);
+      expect(hfHtml.status()).toBe(200);
+      const hfHtmlText = await hfHtml.text();
+      expect(hfHtmlText).not.toContain('—');
+      expect(hfHtmlText).not.toContain('–');
+
+      const hfGsap = await page.request.get(`/hyperframes/${slug}/gsap.min.js`);
+      expect(hfGsap.status()).toBe(200);
+    }
 
     // Прокрутка для подгрузки lazy-изображений и проверки всех <img>
     await page.evaluate(async () => {
@@ -54,13 +69,13 @@ test.describe('Smoke: базовая работоспособность и ан�
     });
 
     const imageStates = await page.locator('img').evaluateAll((images) =>
-      images.map((img) => ({
+      (images as HTMLImageElement[]).map((img) => ({
         src: img.getAttribute('src'),
         complete: img.complete,
         naturalWidth: img.naturalWidth,
       })),
     );
-    expect(imageStates.length).toBeGreaterThanOrEqual(4);
+    expect(imageStates.length).toBeGreaterThanOrEqual(2);
     for (const img of imageStates) {
       expect(img.complete, `Изображение ${img.src} не загрузилось`).toBe(true);
       expect(img.naturalWidth, `Изображение ${img.src} имеет нулевую ширину`).toBeGreaterThan(0);
@@ -73,6 +88,7 @@ test.describe('Smoke: базовая работоспособность и ан�
     expect(bodyText.toLowerCase()).not.toContain('lorem ipsum');
     expect(bodyText.toLowerCase()).not.toContain('john doe');
     expect(bodyText.toLowerCase()).not.toContain('acme');
+    expect(bodyText.toLowerCase()).not.toContain('владелицы');
 
     expect(consoleErrors, `Ошибки console.error: ${consoleErrors.join('; ')}`).toEqual([]);
     expect(pageErrors, `Ошибки pageerror: ${pageErrors.join('; ')}`).toEqual([]);

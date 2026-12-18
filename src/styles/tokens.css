@@ -1,38 +1,19 @@
-/* Токены дизайн-системы. Единственный источник правды для светлой и тёмной тем. */
+/* Токены светлой дизайн-системы Тани Кононовой.
+   Чистая прохладно-нейтральная база без бежевого, единственный оранжевый акцент в тон портрету. */
 :root {
   color-scheme: light;
-  --bg-page: #f6f7f9;
+  --bg-page: #fafafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #eceff3;
-  --bg-accent-soft: #eaf0fd;
-  --border-subtle: rgba(17, 20, 24, 0.1);
-  --border-strong: rgba(17, 20, 24, 0.22);
-  --text-primary: #111418;
-  --text-secondary: #47515e;
-  --text-muted: #606c7b;
-  --accent: #255ce0;
-  --accent-hover: #1c49ba;
-  --accent-fg: #f8fafc;
-  --danger: #c62828;
-  --success: #1b6e44;
-  --shadow-tinted: 0 20px 50px -24px rgba(17, 24, 39, 0.16);
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg-page: #0c0f14;
-  --bg-surface: #141922;
-  --bg-subtle: #1b2230;
-  --bg-accent-soft: #17233b;
-  --border-subtle: rgba(241, 244, 248, 0.11);
-  --border-strong: rgba(241, 244, 248, 0.24);
-  --text-primary: #f1f4f8;
-  --text-secondary: #9aa6b8;
-  --text-muted: #7f8ca0;
-  --accent: #5c8dff;
-  --accent-hover: #7aa3ff;
-  --accent-fg: #0a0f1a;
-  --danger: #f87171;
-  --success: #4ade80;
-  --shadow-tinted: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+  --bg-subtle: #f1f2f6;
+  --bg-accent-soft: #fff3ec;
+  --border-subtle: rgba(20, 21, 26, 0.09);
+  --border-strong: rgba(20, 21, 26, 0.2);
+  --text-primary: #14151a;
+  --text-secondary: #4b4f5c;
+  --text-muted: #666b7a;
+  --accent: #c54d18;
+  --accent-bright: #d65b22;
+  --accent-hover: #a63e10;
+  --accent-fg: #ffffff;
+  --shadow-tinted: 0 22px 54px -26px rgba(20, 21, 26, 0.14);
 }
